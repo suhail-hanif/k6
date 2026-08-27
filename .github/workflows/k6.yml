@@ -1,0 +1,42 @@
+name: K6 Performance Tests
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch: # allows manual runs from the Actions tab
+
+jobs:
+  k6:
+    name: Run k6 Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Create reports directory
+        run: mkdir -p reports
+
+      - name: Run k6 tests
+        run: npm test
+
+      - name: Upload HTML report
+        uses: actions/upload-artifact@v4
+        if: always() # upload even if the test step fails
+        with:
+          name: k6-html-report
+          path: reports/summary.html
+          retention-days: 30

@@ -1,0 +1,13 @@
+{
+  "name": "k6",
+  "version": "1.0.0",
+  "description": "",
+  "type": "commonjs",
+  "main": "test.js",
+  "scripts": {
+    "test": "k6 run test.js"
+  },
+  "devDependencies": {
+    "k6": "latest"
+  }
+}

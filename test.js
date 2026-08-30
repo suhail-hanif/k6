@@ -12,7 +12,15 @@ export default function () {
   const data = JSON.stringify({ username: 'emilys', password: 'emilyspass' })
   const params = { headers: { 'Content-Type': 'application/json' } }
   const res = http.post('https://dummyjson.com/auth/login', data, params)
-  const body = JSON.parse(res.body)
+
+  console.log(`[response] status=${res.status} body=${res.body}`)
+
+  let body = {}
+  try {
+    body = JSON.parse(res.body)
+  } catch (e) {
+    console.error(`[parse error] Could not parse response body: ${e.message}`)
+  }
 
   check('HTTP status', {
     'status is 200':              (r) => r.status === 200,

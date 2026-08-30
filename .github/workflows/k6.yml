@@ -28,7 +28,7 @@ jobs:
       - name: Run k6 tests
         uses: grafana/run-k6-action@v1
         with:
-          path: ./tests/*.js
+          path: test.js
           
       - name: Upload HTML report
         uses: actions/upload-artifact@v4

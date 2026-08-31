@@ -22,7 +22,7 @@ export default function () {
     console.error(`[parse error] Could not parse response body: ${e.message}`)
   }
 
-  check('HTTP status', {
+  check(res, {
     'status is 200':              (r) => r.status === 200,
     'response time < 500ms':      (r) => r.timings.duration < 500,
   })

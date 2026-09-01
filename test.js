@@ -22,8 +22,6 @@ export default function () {
   let body = {};
   try {
     body = JSON.parse(res.body);
-    console.log(res.status)
-    console.log(body)
   } catch (e) {
     console.error(`[parse error] Could not parse response body: ${e.message}`);
   }

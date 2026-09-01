@@ -8,7 +8,7 @@ on:
   pull_request:
     branches:
       - main
-  workflow_dispatch: # allows manual runs from the Actions tab
+  workflow_dispatch:
 
 jobs:
   k6:
@@ -19,23 +19,20 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Install dependencies
-        run: npm install
+      - name: Setup k6
+        uses: grafana/setup-k6-action@v1
 
       - name: Create reports directory
         run: mkdir -p reports
 
       - name: Run k6 tests
-        run: npm test
-
+        uses: grafana/run-k6-action@v1
+        with:
+          path: test.js
+          
       - name: Upload HTML report
         uses: actions/upload-artifact@v4
-        if: always() # upload even if the test step fails
+        if: always()
         with:
           name: k6-html-report
           path: reports/summary.html
